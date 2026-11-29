@@ -1,1 +1,1 @@
-Prochaine séance : étape 10, écrire evaluer_robustesse (faible / moyen / fort selon les bits) avec ses tests, puis donner_conseils.
+Prochaine séance : A3, comparer aussi le mot de passe après le passage en minuscules et retreit des chiffres ou symboles en fin de mot

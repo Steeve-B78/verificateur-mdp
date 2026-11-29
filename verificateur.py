@@ -93,8 +93,19 @@ if __name__ == "__main__":
                 for conseil in conseils:
                         print(f"- {conseil}")
 
+
+
+def est_mdp_courants(mdp):
+        with open("mots_de_passe_courants.txt","r", encoding='utf-8') as f:
+                mots_courants = {ligne.strip() for ligne in f}
+        if mdp == "":
+                return False
+        return mdp in mots_courants
         
-        
+           
+#print(est_mdp_courants("azerty123"))
+#print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
+#print(est_mdp_courants(""))   
 
 
 
