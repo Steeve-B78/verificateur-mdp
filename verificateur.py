@@ -70,31 +70,6 @@ def evaluer_robustesse(bits):
         else:
                 return "Faible"
 
-
-        
-
-                
-if __name__ == "__main__":               
-        mot_de_passe = pwinput.pwinput("Saissisez votre mot de passe : ")
-        analyse = analyser_composition(mot_de_passe)
-        bits = calculer_entropie(analyse)
-        conseils = donner_conseils(analyse)
-        niveau = evaluer_robustesse(bits)
-
-        print(f"Longueur : {analyse['longueur']}")
-        print(f"Minuscules : {'oui' if analyse['minuscules'] else 'non'}")
-        print(f"Majuscules : {'oui' if analyse['majuscules'] else 'non'}")
-        print(f"Chiffres : {'oui' if analyse['chiffres'] else 'non'}")
-        print(f"Symboles : {'oui' if analyse['symboles'] else 'non'}")
-        print(f"Entropie : {bits:.1f} bits")
-        print(f"Niveau : {niveau}")
-        if conseils:
-                print("Conseils pour l'améliorer :")
-                for conseil in conseils:
-                        print(f"- {conseil}")
-
-
-
 def est_mdp_courants(mdp):
         with open("mots_de_passe_courants.txt","r", encoding='utf-8') as f:
                 mots_courants = {ligne.strip() for ligne in f}
@@ -107,14 +82,43 @@ def est_mdp_courants(mdp):
                         return True        
         return False
         
+
+                
+if __name__ == "__main__":               
+        mot_de_passe = pwinput.pwinput("Saissisez votre mot de passe : ")
+        analyse = analyser_composition(mot_de_passe)
+        bits = calculer_entropie(analyse)
+        conseils = donner_conseils(analyse)
+        niveau = evaluer_robustesse(bits)
+        mots_de_passe_courants = est_mdp_courants(mot_de_passe)
+
+        print(f"Longueur : {analyse['longueur']}")
+        print(f"Minuscules : {'oui' if analyse['minuscules'] else 'non'}")
+        print(f"Majuscules : {'oui' if analyse['majuscules'] else 'non'}")
+        print(f"Chiffres : {'oui' if analyse['chiffres'] else 'non'}")
+        print(f"Symboles : {'oui' if analyse['symboles'] else 'non'}")
+        print(f"Entropie : {bits:.1f} bits")
+        if mots_de_passe_courants:
+                niveau = "Faible"
+                conseils.append("Veuillez changer de mot de passe, celui-ci est trop courant")
+        print(f"Niveau : {niveau}")
+        if conseils:
+                print("Conseils pour l'améliorer :")
+                for conseil in conseils:
+                        print(f"- {conseil}")
+
+
+
+
+        
         
            
-print(est_mdp_courants("Azerty123"))
-print(est_mdp_courants("Soleil2024"))
-print(est_mdp_courants("password!!"))
-print(est_mdp_courants("2024!!"))
-print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
-print(est_mdp_courants(""))   
+#print(est_mdp_courants("Azerty123"))
+#print(est_mdp_courants("Soleil2024"))
+#print(est_mdp_courants("password!!"))
+#print(est_mdp_courants("2024!!"))
+#print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
+#print(est_mdp_courants(""))   
 
 
 

@@ -72,7 +72,7 @@ def test_conseils_chaîne_vide():
 
 def test_conseils_sans_symboles():
     analyse = analyser_composition("1234Attention")
-    assert "Ajoute des symboles" in donner_conseils(analyse)
+    assert "Ajoutez des symboles" in donner_conseils(analyse)
 
 
 def test_conseils_mot_de_passe_court():
