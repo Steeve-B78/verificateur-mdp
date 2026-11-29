@@ -98,14 +98,24 @@ if __name__ == "__main__":
 def est_mdp_courants(mdp):
         with open("mots_de_passe_courants.txt","r", encoding='utf-8') as f:
                 mots_courants = {ligne.strip() for ligne in f}
-        if mdp == "":
-                return False
-        return mdp in mots_courants
+        caracteres_a_retirer = string.digits + string.punctuation
+        minuscules = mdp.lower()
+        sans_fin = minuscules.rstrip(caracteres_a_retirer)
+        candidats = [mdp, minuscules, sans_fin]
+        for candidat in candidats :
+                if candidat in mots_courants and candidat != "":
+                        return True        
+        return False
+        
         
            
-#print(est_mdp_courants("azerty123"))
-#print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
-#print(est_mdp_courants(""))   
+print(est_mdp_courants("Azerty123"))
+print(est_mdp_courants("Soleil2024"))
+print(est_mdp_courants("password!!"))
+print(est_mdp_courants("2024!!"))
+print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
+print(est_mdp_courants(""))   
+
 
 
 
