@@ -1,4 +1,4 @@
-from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils
+from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants
 import pytest
 
 
@@ -81,6 +81,29 @@ def test_conseils_mot_de_passe_court():
 
 def test_conseil_longueur_limite_6():
     analyse = analyser_composition("2Bc#IH")
-    assert "Veuillez saisir un mot de passe plus long" not in donner_conseils(analyse)
+    assert "Veuillez saisir un mot de passe plus long" not in donner_conseils(analyse) 
+
+def test_mdp_courants_detecte():
+    assert est_mdp_courants("admin123")
+
+
+def test_variante_majuscules_detectee():
+    assert est_mdp_courants("motdepasse")
+
+
+def test_variante_chiffres_en_fin_detectee():
+    assert est_mdp_courants("qwerty123")
+
+
+def test_variante_symboles_en_fin_detectee():
+    assert est_mdp_courants("basket@")
+
+
+def test_mdp_invente_non_detecte():
+    assert not est_mdp_courants("Zq7!rLm2#vXe9@tPw4")
+
+
+def test_chaine_vide_non_detectee():
+    assert not est_mdp_courants("")
 
 

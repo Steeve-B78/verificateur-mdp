@@ -1,1 +1,1 @@
-Prochaine séance : A3, comparer aussi le mot de passe après le passage en minuscules et retreit des chiffres ou symboles en fin de mot
+Prochaine séance : A5, les tests de la détection (mot courant, variante, mot inventé et long, cas limites).
