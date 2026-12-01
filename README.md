@@ -16,7 +16,7 @@ Ce programme permet d'évaluer la robustesse d'un mot de passe choisi par l'util
 
 ## Utilisation
 - Lancez le programme avec la commande : python verificateur.py
-- Saisissez ensuite le votre mot de passe lorsque le programme vous le demande
+- Saisissez ensuite votre mot de passe lorsque le programme vous le demande
 
 ![Capture d'écran](capture.png)
 
