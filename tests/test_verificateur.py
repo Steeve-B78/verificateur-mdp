@@ -1,4 +1,4 @@
-from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants
+from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1
 import pytest
 
 
@@ -105,5 +105,10 @@ def test_mdp_invente_non_detecte():
 
 def test_chaine_vide_non_detectee():
     assert not est_mdp_courants("")
+
+
+def test_empreinte_password():
+    assert calculer_empreinte_sha1("password") == "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8"
+
 
 

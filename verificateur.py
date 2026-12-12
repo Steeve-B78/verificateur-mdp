@@ -1,6 +1,7 @@
 import string
 import math
 import pwinput
+import hashlib
 #print(string.ascii_lowercase)  # "abc"
 #print(string.digits)           # "123"
 #print(string.ascii_uppercase)  # "ABC"
@@ -81,6 +82,11 @@ def est_mdp_courants(mdp):
                 if candidat in mots_courants and candidat != "":
                         return True        
         return False
+
+def calculer_empreinte_sha1(mdp):
+        octets = mdp.encode("utf-8")
+        empreinte = hashlib.sha1(octets)
+        return empreinte.hexdigest().upper()
         
 
                 
