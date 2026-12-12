@@ -87,7 +87,14 @@ def calculer_empreinte_sha1(mdp):
         octets = mdp.encode("utf-8")
         empreinte = hashlib.sha1(octets)
         return empreinte.hexdigest().upper()
-        
+
+def separer_empreinte(empreinte):
+        debut = empreinte[:5]
+        fin = empreinte[5:]
+        return debut , fin
+
+
+print(separer_empreinte(calculer_empreinte_sha1("password")))
 
                 
 if __name__ == "__main__":               

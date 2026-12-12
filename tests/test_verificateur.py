@@ -1,4 +1,4 @@
-from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1
+from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1, separer_empreinte
 import pytest
 
 
@@ -111,4 +111,19 @@ def test_empreinte_password():
     assert calculer_empreinte_sha1("password") == "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8"
 
 
+def test_empreinte_longueur():
+    assert len(calculer_empreinte_sha1("...")) == 40
 
+
+def test_empreinte_majuscules():
+    empreinte = calculer_empreinte_sha1("password")
+    assert empreinte == empreinte.upper()
+
+
+def test_empreintes_differentes():
+    assert calculer_empreinte_sha1("6EAE3A5B062C6D0D79F070C26E6D62486B40CB46") != calculer_empreinte_sha1("6EAE3A5B062C6D0D79F070C26E6D62")
+
+
+def test_separer_empreinte():
+    empreinte = calculer_empreinte_sha1("password")
+    assert separer_empreinte(empreinte) == ("5BAA6","1E4C9B93F3F0682250B6CF8331B7EE68FD8")
