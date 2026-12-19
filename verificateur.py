@@ -103,6 +103,13 @@ def recuperer_reponse_api(debut, timeout=5):
         reponse.raise_for_status()
         return reponse.text
 
+def compter_fuites(suite, reponse):
+    for ligne in reponse.splitlines():
+        candidat, nombre = ligne.split(":")
+        if candidat == suite:
+            return int(nombre)
+    return 0
+
 
 
                 

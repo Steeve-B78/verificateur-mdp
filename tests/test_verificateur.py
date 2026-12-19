@@ -1,4 +1,4 @@
-from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1, separer_empreinte
+from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1, separer_empreinte, compter_fuites
 import pytest
 
 
@@ -127,3 +127,23 @@ def test_empreintes_differentes():
 def test_separer_empreinte():
     empreinte = calculer_empreinte_sha1("password")
     assert separer_empreinte(empreinte) == ("5BAA6","1E4C9B93F3F0682250B6CF8331B7EE68FD8")
+
+
+REPONSE_SIMULEE = "AAAA1:3\nBBBB2:12\nCCCC3:1"
+
+
+def test_suite_presente():
+    assert compter_fuites("BBBB2", REPONSE_SIMULEE) == 12
+
+
+def test_suite_absente():
+    assert compter_fuites("ZZZZ9", REPONSE_SIMULEE) == 0
+
+
+def test_reponse_vide():
+    assert compter_fuites("AAAA1", "") == 0
+
+
+def test_premiere_et_derniere_ligne():
+    assert compter_fuites("AAAA1", REPONSE_SIMULEE) == 3
+    assert compter_fuites("CCCC3", REPONSE_SIMULEE) == 1
