@@ -2,6 +2,7 @@ import string
 import math
 import pwinput
 import hashlib
+import requests
 #print(string.ascii_lowercase)  # "abc"
 #print(string.digits)           # "123"
 #print(string.ascii_uppercase)  # "ABC"
@@ -94,7 +95,15 @@ def separer_empreinte(empreinte):
         return debut , fin
 
 
-print(separer_empreinte(calculer_empreinte_sha1("password")))
+def recuperer_reponse_api(debut, timeout=5):
+        if len(debut) != 5:
+                raise ValueError("Le début de l'empreinte doit faire 5 caractères")
+        adresse = f"https://api.pwnedpasswords.com/range/{debut}"
+        reponse = requests.get(adresse, timeout=timeout)
+        reponse.raise_for_status()
+        return reponse.text
+
+
 
                 
 if __name__ == "__main__":               
