@@ -110,6 +110,15 @@ def compter_fuites(suite, reponse):
             return int(nombre)
     return 0
 
+def verifier_fuites(mdp, timeout=5):
+    empreinte = calculer_empreinte_sha1(mdp)
+    debut, suite = separer_empreinte(empreinte)
+    try:
+        reponse = recuperer_reponse_api(debut, timeout)
+    except requests.exceptions.RequestException:
+        return None
+    return compter_fuites(suite, reponse)
+
 
 
                 
@@ -142,12 +151,7 @@ if __name__ == "__main__":
         
         
            
-#print(est_mdp_courants("Azerty123"))
-#print(est_mdp_courants("Soleil2024"))
-#print(est_mdp_courants("password!!"))
-#print(est_mdp_courants("2024!!"))
-#print(est_mdp_courants("Xk9#vTq2!mLpZw8r")) 
-#print(est_mdp_courants(""))   
+
 
 
 

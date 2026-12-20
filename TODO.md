@@ -1,1 +1,1 @@
-Prochaine séance : A5, les tests de la détection (mot courant, variante, mot inventé et long, cas limites).
+Prochaine séance : B5 gérer les erreurs réseau
