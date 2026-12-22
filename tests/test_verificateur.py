@@ -1,5 +1,5 @@
 from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1, separer_empreinte, compter_fuites
-import pytest
+import pytest, hashlib, verificateur, requests
 
 
 def test_analyse_majuscules_et_chiffres():
@@ -147,3 +147,28 @@ def test_reponse_vide():
 def test_premiere_et_derniere_ligne():
     assert compter_fuites("AAAA1", REPONSE_SIMULEE) == 3
     assert compter_fuites("CCCC3", REPONSE_SIMULEE) == 1
+
+
+
+SUITE = "1E4C9B93F3F0682250B6CF8331B7EE68FD8"
+AUTRE = "0" * 35
+
+def test_mot_de_passe_present(monkeypatch):
+    def fausse_api(*args, **kwargs):
+        return f"{AUTRE}:3\r\n{SUITE}:42"
+    monkeypatch.setattr(verificateur, "recuperer_reponse_api", fausse_api)
+    assert verificateur.verifier_fuites("password") == 42
+
+
+def test_fuite_absente(monkeypatch):
+    def fausse_api(*args, **kwargs):
+        return f"{AUTRE}:3"
+    monkeypatch.setattr(verificateur, "recuperer_reponse_api", fausse_api)
+    assert verificateur.verifier_fuites("password") == 0
+
+def test_panne_reseau(monkeypatch):
+    def fausse_api(*args, **kwargs):
+        raise requests.exceptions.ConnectionError()
+    monkeypatch.setattr(verificateur, "recuperer_reponse_api", fausse_api)
+    assert verificateur.verifier_fuites("password") is None
+    

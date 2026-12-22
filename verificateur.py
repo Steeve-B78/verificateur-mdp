@@ -123,12 +123,19 @@ def verifier_fuites(mdp, timeout=5):
 
                 
 if __name__ == "__main__":               
-        mot_de_passe = pwinput.pwinput("Saissisez votre mot de passe : ")
+        mot_de_passe = pwinput.pwinput("Saisissez votre mot de passe : ")
         analyse = analyser_composition(mot_de_passe)
         bits = calculer_entropie(analyse)
         conseils = donner_conseils(analyse)
         niveau = evaluer_robustesse(bits)
-        mots_de_passe_courants = est_mdp_courants(mot_de_passe)
+        est_courants = est_mdp_courants(mot_de_passe)
+        nombre_fuites = verifier_fuites(mot_de_passe)
+        if est_courants:
+                niveau = "Faible"
+                conseils.append("Ce mot de passe figure parmi les plus courants : changez-le.")
+        if nombre_fuites is not None and nombre_fuites > 0:
+                niveau = "Faible"
+                conseils.append("Ce mot de passe est apparu dans des fuites de données : changez-le.")
 
         print(f"Longueur : {analyse['longueur']}")
         print(f"Minuscules : {'oui' if analyse['minuscules'] else 'non'}")
@@ -136,10 +143,16 @@ if __name__ == "__main__":
         print(f"Chiffres : {'oui' if analyse['chiffres'] else 'non'}")
         print(f"Symboles : {'oui' if analyse['symboles'] else 'non'}")
         print(f"Entropie : {bits:.1f} bits")
-        if mots_de_passe_courants:
-                niveau = "Faible"
-                conseils.append("Veuillez changer de mot de passe, celui-ci est trop courant")
         print(f"Niveau : {niveau}")
+
+        if nombre_fuites is None:
+                print("Vérification en ligne impossible")
+        elif nombre_fuites == 0:
+                print("Aucune fuite connue")
+        else:
+              print(f"Trouvé dans des fuites : {nombre_fuites} fois")
+  
+
         if conseils:
                 print("Conseils pour l'améliorer :")
                 for conseil in conseils:
