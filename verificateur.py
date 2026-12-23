@@ -120,10 +120,7 @@ def verifier_fuites(mdp, timeout=5):
     return compter_fuites(suite, reponse)
 
 
-
-                
-if __name__ == "__main__":               
-        mot_de_passe = pwinput.pwinput("Saisissez votre mot de passe : ")
+def analyser_mot_de_passe(mot_de_passe):
         analyse = analyser_composition(mot_de_passe)
         bits = calculer_entropie(analyse)
         conseils = donner_conseils(analyse)
@@ -136,6 +133,17 @@ if __name__ == "__main__":
         if nombre_fuites is not None and nombre_fuites > 0:
                 niveau = "Faible"
                 conseils.append("Ce mot de passe est apparu dans des fuites de données : changez-le.")
+
+
+                
+if __name__ == "__main__":               
+        mot_de_passe = pwinput.pwinput("Saisissez votre mot de passe : ")
+        resultat = analyser_mot_de_passe(mot_de_passe)
+        analyse = resultat["analyse"]
+        bits = resultat["bits"]
+        niveau = resultat["niveau"]
+        conseils = resultat["conseils"]
+        nombre_fuites = resultat["nombre_fuites"]
 
         print(f"Longueur : {analyse['longueur']}")
         print(f"Minuscules : {'oui' if analyse['minuscules'] else 'non'}")
