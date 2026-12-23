@@ -14,7 +14,7 @@ Ce programme évalue la robustesse d'un mot de passe : il calcule son entropie, 
 
 - git clone https://github.com/Steeve-B78/verificateur-mdp.git
 - cd verificateur-mdp
-- python -m pip install pwinput pytest requests
+- python -m pip install pwinput pytest requests flask
 
 ## Utilisation
 - Lancez le programme avec la commande : python verificateur.py
@@ -42,3 +42,8 @@ Pour la vérification des fuites, le mot de passe n'est jamais envoyé : seuls l
 ## Ce que j'ai appris
 
 Durant la conception de ce programme j'ai appris plusieurs notions, notamment le calcule de l'entropie d'un mot de passe, la sauvegarde de mon travail sur GitHub avec Git dans le terminal et la réalisation de tests pour vérifier le bon fonctionnement du programme. j'ai également découvert comment organiser un projet Python et rédiger sa documentation. J'ai aussi appris à calculer une empreinte avec hashlib, à interroger une API avec requests, à gérer les erreurs réseau et à simuler des réponses avec monkeypatch.
+
+
+## Interface
+
+Une interface web avec Flask est en cours de développement.
