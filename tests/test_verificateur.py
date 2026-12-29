@@ -1,5 +1,6 @@
 from verificateur import analyser_composition, calculer_entropie, evaluer_robustesse, donner_conseils, est_mdp_courants, calculer_empreinte_sha1, separer_empreinte, compter_fuites
 import pytest, hashlib, verificateur, requests
+from app import app
 
 
 def test_analyse_majuscules_et_chiffres():
@@ -177,3 +178,15 @@ def test_analyser_mot_de_passe_renvoie_un_resultat(monkeypatch):
     resultat = verificateur.analyser_mot_de_passe("azerty123")
     assert resultat["niveau"] == "Faible"
     assert resultat["nombre_fuites"] == 0
+
+
+def test_champ_vide():
+    reponse = app.test_client().post("/", data={"mdp": ""})
+    assert reponse.status_code == 200
+    assert "Saisis un mot de passe" in reponse.get_data(as_text=True)
+
+def test_mot_de_passe_absent_de_la_page(monkeypatch):
+    monkeypatch.setattr(verificateur, "verifier_fuites", lambda mdp: 0)
+    reponse = app.test_client().post("/", data={"mdp": "Exemple-Invente-42"})
+    assert reponse.status_code == 200
+    assert "Exemple-Invente-42" not in reponse.get_data(as_text=True)
