@@ -4,63 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vérificateur de mots de passe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #f4f7f6; margin: 0; padding: 24px 12px; color: #1f2a28; }
+    main { max-width: 440px; margin: auto; background: white; padding: 24px; border-radius: 18px; border: 1px solid #dde5e3; }
+    h1 { font-size: 1.3rem; margin-top: 0; }
+    .champ { display: flex; border: 1px solid #cfd9d6; border-radius: 12px; }
+    .champ input { flex: 1; min-width: 0; border: 0; background: none; padding: 14px; font-size: 1rem; }
+    #oeil { border: 0; background: none; padding: 0 14px; cursor: pointer; }
+    .barre { display: flex; gap: 6px; margin-top: 12px; }
+    .barre span { flex: 1; height: 6px; border-radius: 3px; background: #e3e9e7; }
+    ul.criteres { list-style: none; padding: 0; }
+    .criteres li { margin: 10px 0; }
+    .criteres li::before { content: "○"; margin-right: 10px; color: #9aa8a5; }
+    .criteres li.ok::before { content: "✔"; color: #0f8a5f; }
+    .valider { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #0f8a5f; color: white; font-size: 1rem; cursor: pointer; }
+    .panneau { margin-top: 16px; padding: 14px; border-radius: 12px; background: #f1f8f5; border: 1px solid #cfe3da; }
+  </style>
 </head>
 <body>
+<main>
   <h1>Vérificateur de mots de passe</h1>
+
   <form method="post">
-  <label for="mdp">Mot de passe</label>
-  <input type="password" id="mdp" name="mdp" autocomplete="off">
-  <button type="button" id="oeil" aria-label="Afficher le mot de passe">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="2"
-       stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2 12 Q12 1 22 12 Q12 23 2 12 Z"/>
-    <circle cx="12" cy="12" r="3"/>
-    <line id="barre" x1="4" y1="21" x2="20" y2="3" style="display: none"/>
-  </svg>
-</button>
-  <button type="submit">Analyser</button>
-</form>
+    <label for="mdp">Teste un mot de passe inventé</label>
+    <div class="champ">
+      <input type="password" id="mdp" name="mdp" autocomplete="off" placeholder="Tape ton mot de passe ici…">
+      <button type="button" id="oeil" aria-label="Afficher le mot de passe">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M2 12 Q12 1 22 12 Q12 23 2 12 Z"/>
+          <circle cx="12" cy="12" r="3"/>
+          <line id="trait" x1="4" y1="21" x2="20" y2="3" style="display: none"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="barre" data-niveau="{{ resultat.niveau if resultat else '' }}"><span></span><span></span><span></span><span></span></div>
+    <p id="etat">
+      {% if resultat %}Niveau : <strong>{{ resultat.niveau }}</strong>{% endif %}
+    </p>
+
+    {% set a = resultat.analyse if resultat else none %}
+    <ul class="criteres">
+      <li id="c1" class="{{ 'ok' if a and a.longueur >= 8 }}">Au moins 8 caractères</li>
+      <li id="c2" class="{{ 'ok' if a and a.majuscules and a.minuscules }}">Majuscule et minuscule</li>
+      <li id="c3" class="{{ 'ok' if a and a.chiffres }}">Au moins un chiffre</li>
+      <li id="c4" class="{{ 'ok' if a and a.symboles }}">Un symbole (! @ # $…)</li>
+    </ul>
+
+    <button type="submit" class="valider">Analyser</button>
+  </form>
+
+  {% if erreur %}<p>{{ erreur }}</p>{% endif %}
+
+  {% if resultat %}
+  <div class="panneau" id="panneau">
+    <p>Entropie : {{ "%.1f" | format(resultat.bits) }} bits</p>
+    {% if resultat.nombre_fuites is none %}
+      <p>Vérification en ligne impossible.</p>
+    {% elif resultat.nombre_fuites == 0 %}
+      <p>Aucune fuite connue.</p>
+    {% else %}
+      <p>Trouvé dans des fuites : {{ resultat.nombre_fuites }} fois.</p>
+    {% endif %}
+    <ul>
+      {% for conseil in resultat.conseils %}<li>{{ conseil }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</main>
 
 <script>
   const champ = document.getElementById("mdp");
   const oeil = document.getElementById("oeil");
-  const barre = document.getElementById("barre");
+  const segments = document.querySelectorAll(".barre span");
+  const couleurs = ["#d64545", "#e8913a", "#d9b52b", "#0f8a5f"];
+
+  function colorer(nombre, couleur) {
+    segments.forEach((s, i) => s.style.background = i < nombre ? couleur : "");
+  }
 
   oeil.addEventListener("click", () => {
     const masque = champ.type === "password";
     champ.type = masque ? "text" : "password";
-    barre.style.display = masque ? "inline" : "none";
+    document.getElementById("trait").style.display = masque ? "inline" : "none";
     oeil.setAttribute("aria-label", masque ? "Masquer le mot de passe" : "Afficher le mot de passe");
   });
+
+  champ.addEventListener("input", () => {
+    const m = champ.value;
+    const criteres = [
+      m.length >= 8,
+      /[a-z]/.test(m) && /[A-Z]/.test(m),
+      /[0-9]/.test(m),
+      /[!-\/:-@\[-`{-~]/.test(m)
+    ];
+    criteres.forEach((ok, i) =>
+      document.getElementById("c" + (i + 1)).classList.toggle("ok", ok));
+    const total = criteres.filter(Boolean).length;
+    colorer(total, couleurs[total - 1]);
+    document.getElementById("etat").textContent = m ? total + " critère(s) sur 4" : "";
+    const panneau = document.getElementById("panneau");
+    if (panneau) panneau.remove();
+  });
+
+  const niveaux = { Faible: 1, Moyen: 2, Fort: 4 };
+  const nombre = niveaux[document.querySelector(".barre").dataset.niveau];
+  if (nombre) colorer(nombre, couleurs[nombre - 1]);
 </script>
-  {% if erreur %}
-  <p>{{ erreur }}</p>
-{% endif %}
-
-{% if resultat %}
-  {% set couleurs = {"Faible": "red", "Moyen": "orange", "Fort": "green"} %}
-  <div style="width: 300px; height: 12px; background: #ddd;">
-    <div style="height: 12px; width: {{ [resultat.bits, 100] | min }}%; background: {{ couleurs[resultat.niveau] }};"></div>
-  </div>
-  <p>Niveau : <strong>{{ resultat.niveau }}</strong></p>
-  <p>Longueur : {{ resultat.analyse.longueur }} – Entropie : {{ "%.1f" | format(resultat.bits) }} bits</p>
-
-  {% if resultat.nombre_fuites is none %}
-    <p>Vérification en ligne impossible.</p>
-  {% elif resultat.nombre_fuites == 0 %}
-    <p>Aucune fuite connue.</p>
-  {% else %}
-    <p>Trouvé dans des fuites : {{ resultat.nombre_fuites }} fois.</p>
-  {% endif %}
-
-  {% if resultat.conseils %}
-    <ul>
-      {% for conseil in resultat.conseils %}
-        <li>{{ conseil }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-{% endif %}
 </body>
 </html>
