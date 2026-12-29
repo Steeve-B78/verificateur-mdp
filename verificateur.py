@@ -133,6 +133,13 @@ def analyser_mot_de_passe(mot_de_passe):
         if nombre_fuites is not None and nombre_fuites > 0:
                 niveau = "Faible"
                 conseils.append("Ce mot de passe est apparu dans des fuites de données : changez-le.")
+        return {
+                "analyse": analyse,
+                "bits": bits,
+                "niveau": niveau,
+                "conseils": conseils,
+                "nombre_fuites": nombre_fuites,
+        }
 
 
                 

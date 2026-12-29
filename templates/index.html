@@ -34,8 +34,33 @@
     oeil.setAttribute("aria-label", masque ? "Masquer le mot de passe" : "Afficher le mot de passe");
   });
 </script>
-  {% if resultat %}
-    <p>{{ resultat }}</p>
+  {% if erreur %}
+  <p>{{ erreur }}</p>
+{% endif %}
+
+{% if resultat %}
+  {% set couleurs = {"Faible": "red", "Moyen": "orange", "Fort": "green"} %}
+  <div style="width: 300px; height: 12px; background: #ddd;">
+    <div style="height: 12px; width: {{ [resultat.bits, 100] | min }}%; background: {{ couleurs[resultat.niveau] }};"></div>
+  </div>
+  <p>Niveau : <strong>{{ resultat.niveau }}</strong></p>
+  <p>Longueur : {{ resultat.analyse.longueur }} – Entropie : {{ "%.1f" | format(resultat.bits) }} bits</p>
+
+  {% if resultat.nombre_fuites is none %}
+    <p>Vérification en ligne impossible.</p>
+  {% elif resultat.nombre_fuites == 0 %}
+    <p>Aucune fuite connue.</p>
+  {% else %}
+    <p>Trouvé dans des fuites : {{ resultat.nombre_fuites }} fois.</p>
   {% endif %}
+
+  {% if resultat.conseils %}
+    <ul>
+      {% for conseil in resultat.conseils %}
+        <li>{{ conseil }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}
 </body>
 </html>

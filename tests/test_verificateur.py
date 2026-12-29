@@ -171,4 +171,9 @@ def test_panne_reseau(monkeypatch):
         raise requests.exceptions.ConnectionError()
     monkeypatch.setattr(verificateur, "recuperer_reponse_api", fausse_api)
     assert verificateur.verifier_fuites("password") is None
-    
+
+def test_analyser_mot_de_passe_renvoie_un_resultat(monkeypatch):
+    monkeypatch.setattr(verificateur, "verifier_fuites", lambda mdp: 0)
+    resultat = verificateur.analyser_mot_de_passe("azerty123")
+    assert resultat["niveau"] == "Faible"
+    assert resultat["nombre_fuites"] == 0
