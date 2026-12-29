@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérificateur de mots de passe</title>
+</head>
+<body>
+  <h1>Vérificateur de mots de passe</h1>
+  <form method="post">
+    <label for="mdp">Mot de passe</label>
+    <input type="password" id="mdp" name="mdp" autocomplete="off">
+    <button type="submit">Analyser</button>
+  </form>
+  {% if resultat %}
+    <p>{{ resultat }}</p>
+  {% endif %}
+</body>
+</html>
