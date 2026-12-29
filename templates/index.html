@@ -8,10 +8,32 @@
 <body>
   <h1>Vérificateur de mots de passe</h1>
   <form method="post">
-    <label for="mdp">Mot de passe</label>
-    <input type="password" id="mdp" name="mdp" autocomplete="off">
-    <button type="submit">Analyser</button>
-  </form>
+  <label for="mdp">Mot de passe</label>
+  <input type="password" id="mdp" name="mdp" autocomplete="off">
+  <button type="button" id="oeil" aria-label="Afficher le mot de passe">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12 Q12 1 22 12 Q12 23 2 12 Z"/>
+    <circle cx="12" cy="12" r="3"/>
+    <line id="barre" x1="4" y1="21" x2="20" y2="3" style="display: none"/>
+  </svg>
+</button>
+  <button type="submit">Analyser</button>
+</form>
+
+<script>
+  const champ = document.getElementById("mdp");
+  const oeil = document.getElementById("oeil");
+  const barre = document.getElementById("barre");
+
+  oeil.addEventListener("click", () => {
+    const masque = champ.type === "password";
+    champ.type = masque ? "text" : "password";
+    barre.style.display = masque ? "inline" : "none";
+    oeil.setAttribute("aria-label", masque ? "Masquer le mot de passe" : "Afficher le mot de passe");
+  });
+</script>
   {% if resultat %}
     <p>{{ resultat }}</p>
   {% endif %}
