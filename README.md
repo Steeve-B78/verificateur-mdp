@@ -46,4 +46,35 @@ Durant la conception de ce programme j'ai appris plusieurs notions, notamment le
 
 ## Interface
 
-Une interface web avec Flask est en cours de développement.
+Application Flask avec :
+
+- saisie masquée et bouton « œil » ;
+- critères cochés et barre en 4 segments pendant la frappe ;
+- niveau, entropie et conseils après analyse ;
+- détection des mots de passe courants ;
+- contrôle des fuites avec Have I Been Pwned (k-anonymity : seuls les
+  5 premiers caractères de l'empreinte SHA-1 sont envoyés à l'API).
+
+  ![Page web du vérificateur](capture-web.png)
+
+
+## Installation et lancement
+```
+py -m pip install flask requests pwinput pytest
+py app.py
+```
+Puis ouvrir http://127.0.0.1:5000.
+
+### Tests
+```
+py -m pytest 
+
+```
+
+### Limites
+
+- L'entropie suppose des caractères choisis au hasard : une phrase
+  prévisible peut être jugée « Fort » à tort.
+- Les critères affichés pendant la frappe sont indicatifs : seul le
+  bouton « Analyser » donne le niveau.
+- Le serveur Flask est prévu pour un usage local, pas pour la production.
